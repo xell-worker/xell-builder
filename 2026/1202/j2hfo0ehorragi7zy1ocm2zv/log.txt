@@ -1,0 +1,484 @@
+﻿2026-12-02T20:53:35.8967670Z Current runner version: '2.338.2'
+2026-12-02T20:53:35.8988933Z ##[group]Runner Image Provisioner
+2026-12-02T20:53:35.8989636Z Hosted Compute Agent
+2026-12-02T20:53:35.8990230Z Version: 20261111.635
+2026-12-02T20:53:35.8990776Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-02T20:53:35.8991402Z Build Date: 2026-11-11T01:49:01Z
+2026-12-02T20:53:35.8991985Z Worker ID: {3e2b18e9-97f7-46d9-a5f4-048c4a43e03d}
+2026-12-02T20:53:35.8992554Z Region: westus2
+2026-12-02T20:53:35.8993069Z Cloud: Azure
+2026-12-02T20:53:35.8993551Z ##[endgroup]
+2026-12-02T20:53:35.8994686Z ##[group]Operating System
+2026-12-02T20:53:35.8995209Z Ubuntu
+2026-12-02T20:53:35.8995637Z 26.04.1
+2026-12-02T20:53:35.8996129Z LTS
+2026-12-02T20:53:35.8996650Z ##[endgroup]
+2026-12-02T20:53:35.8997086Z ##[group]Runner Image
+2026-12-02T20:53:35.8997901Z Image: ubuntu-26.04
+2026-12-02T20:53:35.8998373Z Version: 20261122.9.1
+2026-12-02T20:53:35.8999481Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-02T20:53:35.9000648Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-12-02T20:53:35.9001487Z ##[endgroup]
+2026-12-02T20:53:35.9002446Z ##[group]GITHUB_TOKEN Permissions
+2026-12-02T20:53:35.9004318Z Actions: read
+2026-12-02T20:53:35.9004816Z Contents: write
+2026-12-02T20:53:35.9005391Z Metadata: read
+2026-12-02T20:53:35.9005846Z ##[endgroup]
+2026-12-02T20:53:35.9008105Z Secret source: Actions
+2026-12-02T20:53:35.9009421Z Cache mode: write
+2026-12-02T20:53:35.9010143Z Prepare workflow directory
+2026-12-02T20:53:35.9328666Z Prepare all required actions
+2026-12-02T20:53:35.9384802Z Getting action download info
+2026-12-02T20:53:36.6264535Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-02T20:53:36.8366524Z Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-02T20:53:37.4101744Z Complete job name: build
+2026-12-02T20:53:37.4622566Z ##[group]Checking docker version
+2026-12-02T20:53:37.4633221Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-12-02T20:53:37.5774819Z '1.54'
+2026-12-02T20:53:37.5794313Z Docker daemon API version: '1.54'
+2026-12-02T20:53:37.5794959Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-12-02T20:53:37.5964311Z '1.54'
+2026-12-02T20:53:37.5979519Z Docker client API version: '1.54'
+2026-12-02T20:53:37.5985192Z ##[endgroup]
+2026-12-02T20:53:37.5987159Z ##[group]Clean up resources from previous jobs
+2026-12-02T20:53:37.5992259Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=19274a"
+2026-12-02T20:53:37.6136554Z ##[command]/usr/bin/docker network prune --force --filter "label=19274a"
+2026-12-02T20:53:37.6282426Z ##[endgroup]
+2026-12-02T20:53:37.6282885Z ##[group]Create local container network
+2026-12-02T20:53:37.6292365Z ##[command]/usr/bin/docker network create --label 19274a github_network_b3be7b914ebe49cab270931f7d0403c2
+2026-12-02T20:53:37.6748194Z d617aa99a1663c685d5081a2fb0b7ea49677b550c82511b096459478c036bf4c
+2026-12-02T20:53:37.6770948Z ##[endgroup]
+2026-12-02T20:53:37.6793380Z ##[group]Starting job container
+2026-12-02T20:53:37.6813642Z ##[command]/usr/bin/docker --config /home/runner/work/_temp/.docker_103f2b10-14a5-47ca-92a4-3e19adb93d0f login ghcr.io -u xell-worker --password-stdin
+2026-12-02T20:53:38.0351632Z ##[command]/usr/bin/docker --config /home/runner/work/_temp/.docker_103f2b10-14a5-47ca-92a4-3e19adb93d0f pull ghcr.io/barrenechea/libxenon:latest
+2026-12-02T20:53:38.6613879Z latest: Pulling from barrenechea/libxenon
+2026-12-02T20:53:39.0462581Z e521cd94a500: Pulling fs layer
+2026-12-02T20:53:39.0465010Z 2206efc85745: Pulling fs layer
+2026-12-02T20:53:39.0466449Z 4f4fb700ef54: Pulling fs layer
+2026-12-02T20:53:39.0467192Z 59772ddb73a9: Pulling fs layer
+2026-12-02T20:53:39.0468023Z 38db9e8e6d70: Pulling fs layer
+2026-12-02T20:53:39.0468692Z 022bd5a410ff: Pulling fs layer
+2026-12-02T20:53:39.0469416Z 97ccfbb4cde9: Pulling fs layer
+2026-12-02T20:53:39.0470519Z 4f4fb700ef54: Pulling fs layer
+2026-12-02T20:53:39.0471242Z f08d9b17cc6d: Pulling fs layer
+2026-12-02T20:53:39.0471975Z 5a7813e071bf: Pulling fs layer
+2026-12-02T20:53:39.0472741Z e00b9945ca73: Pulling fs layer
+2026-12-02T20:53:39.0473511Z 167e6d883130: Pulling fs layer
+2026-12-02T20:53:39.0474277Z a9817a810f10: Pulling fs layer
+2026-12-02T20:53:39.0640931Z 4f4fb700ef54: Already exists
+2026-12-02T20:53:39.3602091Z e00b9945ca73: Download complete
+2026-12-02T20:53:39.3607969Z a9817a810f10: Download complete
+2026-12-02T20:53:39.3611616Z 022bd5a410ff: Download complete
+2026-12-02T20:53:39.3617046Z 97ccfbb4cde9: Download complete
+2026-12-02T20:53:39.3622734Z f08d9b17cc6d: Download complete
+2026-12-02T20:53:39.3640349Z 2206efc85745: Download complete
+2026-12-02T20:53:39.5616613Z 5a7813e071bf: Download complete
+2026-12-02T20:53:39.5624733Z 38db9e8e6d70: Download complete
+2026-12-02T20:53:39.6599641Z e521cd94a500: Download complete
+2026-12-02T20:53:40.2642175Z 2206efc85745: Pull complete
+2026-12-02T20:53:40.2646309Z 5a7813e071bf: Pull complete
+2026-12-02T20:53:45.6589726Z 59772ddb73a9: Download complete
+2026-12-02T20:53:48.4603389Z 4f4fb700ef54: Pull complete
+2026-12-02T20:53:48.4611141Z e00b9945ca73: Pull complete
+2026-12-02T20:53:48.4638199Z 97ccfbb4cde9: Pull complete
+2026-12-02T20:53:48.4682407Z 59772ddb73a9: Pull complete
+2026-12-02T20:53:58.2597509Z 167e6d883130: Download complete
+2026-12-02T20:54:03.5603292Z a9817a810f10: Pull complete
+2026-12-02T20:54:03.5620308Z 022bd5a410ff: Pull complete
+2026-12-02T20:54:03.5638356Z f08d9b17cc6d: Pull complete
+2026-12-02T20:54:03.5665967Z 167e6d883130: Pull complete
+2026-12-02T20:54:03.6604456Z 38db9e8e6d70: Pull complete
+2026-12-02T20:54:03.7396311Z e521cd94a500: Pull complete
+2026-12-02T20:54:03.7398471Z Digest: sha256:4c1d7c6a0e867fe04e347faf00b1eb45bebbc488a83c97ced5c11bb43178de47
+2026-12-02T20:54:03.7399093Z Status: Downloaded newer image for ghcr.io/barrenechea/libxenon:latest
+2026-12-02T20:54:03.7405328Z ghcr.io/barrenechea/libxenon:latest
+2026-12-02T20:54:03.7508163Z ##[command]/usr/bin/docker create --name 4c9436eedfa9465eaa1caf720292a53d_ghcriobarrenechealibxenonlatest_71b864 --label 19274a --workdir /__w/xell-builder/xell-builder --network github_network_b3be7b914ebe49cab270931f7d0403c2  -e "HOME=/github/home" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work":"/__w" -v "/home/runner/actions-runner/cached/2.338.2/externals":"/__e":ro -v "/home/runner/work/_temp":"/__w/_temp" -v "/home/runner/work/_actions":"/__w/_actions" -v "/opt/hostedtoolcache":"/__t" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" --entrypoint "tail" ghcr.io/barrenechea/libxenon:latest "-f" "/dev/null"
+2026-12-02T20:54:10.7358356Z 6c0a1f6f259e749211e0a5f01ecd7f55e6132844e21b04b45098937019a30453
+2026-12-02T20:54:10.7395538Z ##[command]/usr/bin/docker start 6c0a1f6f259e749211e0a5f01ecd7f55e6132844e21b04b45098937019a30453
+2026-12-02T20:54:10.9112500Z 6c0a1f6f259e749211e0a5f01ecd7f55e6132844e21b04b45098937019a30453
+2026-12-02T20:54:10.9133590Z ##[command]/usr/bin/docker ps --all --filter id=6c0a1f6f259e749211e0a5f01ecd7f55e6132844e21b04b45098937019a30453 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-12-02T20:54:10.9320847Z 6c0a1f6f259e749211e0a5f01ecd7f55e6132844e21b04b45098937019a30453 Up Less than a second
+2026-12-02T20:54:10.9343265Z ##[command]/usr/bin/docker inspect --format "{{range .Config.Env}}{{println .}}{{end}}" 6c0a1f6f259e749211e0a5f01ecd7f55e6132844e21b04b45098937019a30453
+2026-12-02T20:54:10.9465872Z HOME=/github/home
+2026-12-02T20:54:10.9466120Z GITHUB_ACTIONS=true
+2026-12-02T20:54:10.9466334Z CI=true
+2026-12-02T20:54:10.9466647Z PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026-12-02T20:54:10.9466934Z TZ=Europe/Berlin
+2026-12-02T20:54:10.9488689Z ##[endgroup]
+2026-12-02T20:54:10.9496715Z ##[group]Waiting for all services to be ready
+2026-12-02T20:54:10.9498497Z ##[endgroup]
+2026-12-02T20:54:10.9735099Z ##[group]Run actions/checkout@v6
+2026-12-02T20:54:10.9735530Z with:
+2026-12-02T20:54:10.9735722Z   repository: barrenechea/xell-reloaded
+2026-12-02T20:54:10.9735951Z   fetch-depth: 0
+2026-12-02T20:54:10.9738087Z   token: ***
+2026-12-02T20:54:10.9738266Z   ssh-strict: true
+2026-12-02T20:54:10.9738437Z   ssh-user: git
+2026-12-02T20:54:10.9738622Z   persist-credentials: true
+2026-12-02T20:54:10.9738814Z   clean: true
+2026-12-02T20:54:10.9738987Z   sparse-checkout-cone-mode: true
+2026-12-02T20:54:10.9739192Z   fetch-tags: false
+2026-12-02T20:54:10.9739360Z   show-progress: true
+2026-12-02T20:54:10.9739527Z   lfs: false
+2026-12-02T20:54:10.9739680Z   submodules: false
+2026-12-02T20:54:10.9739861Z   set-safe-directory: true
+2026-12-02T20:54:10.9740061Z   allow-unsafe-pr-checkout: false
+2026-12-02T20:54:10.9740442Z ##[endgroup]
+2026-12-02T20:54:10.9791410Z ##[command]/usr/bin/docker exec  6c0a1f6f259e749211e0a5f01ecd7f55e6132844e21b04b45098937019a30453 sh -c "cat /etc/*release | grep ^ID"
+2026-12-02T20:54:11.4728062Z Syncing repository: barrenechea/xell-reloaded
+2026-12-02T20:54:11.4729717Z ##[group]Getting Git version info
+2026-12-02T20:54:11.4730183Z Working directory is '/__w/xell-builder/xell-builder'
+2026-12-02T20:54:11.4730852Z [command]/usr/bin/git version
+2026-12-02T20:54:11.4731155Z git version 2.43.0
+2026-12-02T20:54:11.4732212Z ##[endgroup]
+2026-12-02T20:54:11.4745858Z Temporarily overriding HOME='/__w/_temp/9016ce69-4bc0-416c-bee5-39ebd81b71e4' before making global git config changes
+2026-12-02T20:54:11.4746768Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T20:54:11.4753144Z [command]/usr/bin/git config --global --add safe.directory /__w/xell-builder/xell-builder
+2026-12-02T20:54:11.4788243Z Deleting the contents of '/__w/xell-builder/xell-builder'
+2026-12-02T20:54:11.4808918Z ##[group]Determining repository object format
+2026-12-02T20:54:11.8326151Z ##[endgroup]
+2026-12-02T20:54:11.8326657Z ##[group]Initializing the repository
+2026-12-02T20:54:11.8327199Z [command]/usr/bin/git init /__w/xell-builder/xell-builder
+2026-12-02T20:54:11.8371616Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-02T20:54:11.8372607Z hint: is subject to change. To configure the initial branch name to use in all
+2026-12-02T20:54:11.8373426Z hint: of your new repositories, which will suppress this warning, call:
+2026-12-02T20:54:11.8373902Z hint: 
+2026-12-02T20:54:11.8374243Z hint: 	git config --global init.defaultBranch <name>
+2026-12-02T20:54:11.8374620Z hint: 
+2026-12-02T20:54:11.8374978Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-02T20:54:11.8375593Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-02T20:54:11.8376104Z hint: 
+2026-12-02T20:54:11.8376346Z hint: 	git branch -m <name>
+2026-12-02T20:54:11.8384397Z Initialized empty Git repository in /__w/xell-builder/xell-builder/.git/
+2026-12-02T20:54:11.8426414Z [command]/usr/bin/git remote add origin https://github.com/barrenechea/xell-reloaded
+2026-12-02T20:54:11.8476131Z ##[endgroup]
+2026-12-02T20:54:11.8476644Z ##[group]Disabling automatic garbage collection
+2026-12-02T20:54:11.8479518Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-02T20:54:11.8530950Z ##[endgroup]
+2026-12-02T20:54:11.8531427Z ##[group]Setting up auth
+2026-12-02T20:54:11.8531707Z Removing SSH command configuration
+2026-12-02T20:54:11.8532051Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T20:54:11.8575896Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T20:54:11.8803080Z Removing HTTP extra header
+2026-12-02T20:54:11.8808551Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T20:54:11.8855156Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T20:54:11.9064738Z Removing includeIf entries pointing to credentials config files
+2026-12-02T20:54:11.9070220Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T20:54:11.9111213Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T20:54:11.9331657Z [command]/usr/bin/git config --file /__w/_temp/git-credentials-afcfc9a9-abf7-4047-b976-796a1f512ec7.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-02T20:54:11.9379292Z [command]/usr/bin/git config --local includeIf.gitdir:/__w/xell-builder/xell-builder/.git.path /__w/_temp/git-credentials-afcfc9a9-abf7-4047-b976-796a1f512ec7.config
+2026-12-02T20:54:11.9420319Z [command]/usr/bin/git config --local includeIf.gitdir:/__w/xell-builder/xell-builder/.git/worktrees/*.path /__w/_temp/git-credentials-afcfc9a9-abf7-4047-b976-796a1f512ec7.config
+2026-12-02T20:54:11.9461070Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-afcfc9a9-abf7-4047-b976-796a1f512ec7.config
+2026-12-02T20:54:11.9500723Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-afcfc9a9-abf7-4047-b976-796a1f512ec7.config
+2026-12-02T20:54:11.9535915Z ##[endgroup]
+2026-12-02T20:54:11.9536244Z ##[group]Determining the default branch
+2026-12-02T20:54:11.9540016Z Retrieving the default branch name
+2026-12-02T20:54:12.4089016Z Default branch 'master'
+2026-12-02T20:54:12.4090441Z ##[endgroup]
+2026-12-02T20:54:12.4094527Z ##[group]Fetching the repository
+2026-12-02T20:54:12.4095449Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-02T20:54:12.8433606Z From https://github.com/barrenechea/xell-reloaded
+2026-12-02T20:54:12.8434298Z  * [new branch]      master     -> origin/master
+2026-12-02T20:54:12.8434548Z  * [new tag]         v0.991     -> v0.991
+2026-12-02T20:54:12.8434774Z  * [new tag]         v0.992     -> v0.992
+2026-12-02T20:54:12.8434990Z  * [new tag]         v0.993     -> v0.993
+2026-12-02T20:54:12.8455606Z ##[endgroup]
+2026-12-02T20:54:12.8456209Z ##[group]Determining the checkout info
+2026-12-02T20:54:12.8457094Z ##[endgroup]
+2026-12-02T20:54:12.8461191Z [command]/usr/bin/git sparse-checkout disable
+2026-12-02T20:54:12.8506147Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-02T20:54:12.8542005Z ##[group]Checking out the ref
+2026-12-02T20:54:12.8544943Z [command]/usr/bin/git checkout --progress --force -B master refs/remotes/origin/master
+2026-12-02T20:54:12.8621421Z Reset branch 'master'
+2026-12-02T20:54:12.8621774Z branch 'master' set up to track 'origin/master'.
+2026-12-02T20:54:12.8625830Z ##[endgroup]
+2026-12-02T20:54:12.8666281Z [command]/usr/bin/git log -1 --format=%H
+2026-12-02T20:54:12.8701490Z 0bb277b22c522655c4918e6a99ec401b9057fe68
+2026-12-02T20:54:12.8922120Z ##[group]Run echo DEVKITXENON=/usr/local/xenon >> $GITHUB_ENV
+2026-12-02T20:54:12.8922527Z [36;1mecho DEVKITXENON=/usr/local/xenon >> $GITHUB_ENV[0m
+2026-12-02T20:54:12.8922822Z [36;1mecho /usr/local/xenon/bin >> $GITHUB_PATH[0m
+2026-12-02T20:54:12.8923093Z [36;1mecho /usr/local/xenon/usr/bin >> $GITHUB_PATH[0m
+2026-12-02T20:54:12.8925572Z shell: sh -e {0}
+2026-12-02T20:54:12.8925766Z ##[endgroup]
+2026-12-02T20:54:12.9470725Z ##[group]Run git config --global --add safe.directory "$(pwd)"
+2026-12-02T20:54:12.9471109Z [36;1mgit config --global --add safe.directory "$(pwd)"[0m
+2026-12-02T20:54:12.9471667Z shell: sh -e {0}
+2026-12-02T20:54:12.9471834Z env:
+2026-12-02T20:54:12.9471998Z   DEVKITXENON: /usr/local/xenon
+2026-12-02T20:54:12.9472194Z ##[endgroup]
+2026-12-02T20:54:13.0017153Z ##[group]Run sed -i "s/console_set_colors(CONSOLE_COLOR_BLUE,CONSOLE_COLOR_WHITE);/console_set_colors(0x00000000,0xFFFFFF00);/" source/lv2/main.c
+2026-12-02T20:54:13.0018432Z [36;1msed -i "s/console_set_colors(CONSOLE_COLOR_BLUE,CONSOLE_COLOR_WHITE);/console_set_colors(0x00000000,0xFFFFFF00);/" source/lv2/main.c[0m
+2026-12-02T20:54:13.0019006Z shell: sh -e {0}
+2026-12-02T20:54:13.0019174Z env:
+2026-12-02T20:54:13.0019351Z   DEVKITXENON: /usr/local/xenon
+2026-12-02T20:54:13.0019547Z ##[endgroup]
+2026-12-02T20:54:13.0651011Z ##[group]Run # Create a temporary file
+2026-12-02T20:54:13.0651319Z [36;1m# Create a temporary file[0m
+2026-12-02T20:54:13.0651536Z [36;1mtouch /tmp/new_asciiart.h[0m
+2026-12-02T20:54:13.0651733Z [36;1m[0m
+2026-12-02T20:54:13.0651934Z [36;1m# Add the opening of the asciiart definition[0m
+2026-12-02T20:54:13.0652237Z [36;1mecho 'static char* asciiart =' > /tmp/new_asciiart.h[0m
+2026-12-02T20:54:13.0652490Z [36;1m[0m
+2026-12-02T20:54:13.0652659Z [36;1m# Decode base64 ASCII art to a file[0m
+2026-12-02T20:54:13.0674892Z [36;1mecho "CgrilojiloggICDilojilogg4paI4paI4paI4paI4paI4paI4paIIOKWiOKWiCAgICAgIOKWiOKWiCAgICAgICAgICDilojilojilojilojilojiloggIOKWiOKWiOKWiOKWiOKWiOKWiOKWiCDilojiloggICAgICAg4paI4paI4paI4paI4paI4paIICAg4paI4paI4paI4paI4paIICDilojilojilojilojilojiloggIOKWiOKWiOKWiOKWiOKWiOKWiOKWiCDilojilojilojilojilojiloggIAog4paI4paIIOKWiOKWiCAg4paI4paIICAgICAg4paI4paIICAgICAg4paI4paIICAgICAgICAgIOKWiOKWiCAgIOKWiOKWiCDilojiloggICAgICDilojiloggICAgICDilojiloggICAg4paI4paIIOKWiOKWiCAgIOKWiOKWiCDilojiloggICDilojilogg4paI4paIICAgICAg4paI4paIICAg4paI4paIIAogIOKWiOKWiOKWiCAgIOKWiOKWiOKWiOKWiOKWiCAgIOKWiOKWiCAgICAgIOKWiOKWiCAgICAgICAgICDilojilojilojilojilojiloggIOKWiOKWiOKWiOKWiOKWiCAgIOKWiOKWiCAgICAgIOKWiOKWiCAgICDilojilogg4paI4paI4paI4paI4paI4paI4paIIOKWiOKWiCAgIOKWiOKWiCDilojilojilojilojiloggICDilojiloggICDilojiloggCiDilojilogg4paI4paIICDilojiloggICAgICDilojiloggICAgICDilojiloggICAgICAgICAg4paI4paIICAg4paI4paIIOKWiOKWiCAgICAgIOKWiOKWiCAgICAgIOKWiOKWiCAgICDilojilogg4paI4paIICAg4paI4paIIOKWiOKWiCAgIOKWiOKWiCDilojiloggICAgICDilojiloggICDilojiloggCuKWiOKWiCAgIOKWiOKWiCDilojilojilojilojilojilojilogg4paI4paI4paI4paI4paI4paI4paIIOKWiOKWiOKWiOKWiOKWiOKWiOKWiCAgICAg4paI4paIICAg4paI4paIIOKWiOKWiOKWiOKWiOKWiOKWiOKWiCDilojilojilojilojilojilojiloggIOKWiOKWiOKWiOKWiOKWiOKWiCAg4paI4paIICAg4paI4paIIOKWiOKWiOKWiOKWiOKWiOKWiCAg4paI4paI4paI4paI4paI4paI4paIIOKWiOKWiOKWiOKWiOKWiOKWiCAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIA==" | base64 -d > /tmp/ascii_input.txt[0m
+2026-12-02T20:54:13.0697294Z [36;1m[0m
+2026-12-02T20:54:13.0697610Z [36;1m# Process each line of the input ASCII art and format it properly[0m
+2026-12-02T20:54:13.0697928Z [36;1mwhile IFS= read -r line; do[0m
+2026-12-02T20:54:13.0698147Z [36;1m  # Escape backslashes[0m
+2026-12-02T20:54:13.0698394Z [36;1m  escaped_line=$(echo "$line" | sed 's/\\/\\\\/g')[0m
+2026-12-02T20:54:13.0698663Z [36;1m  # Escape any double quotes[0m
+2026-12-02T20:54:13.0698918Z [36;1m  escaped_line=$(echo "$escaped_line" | sed 's/"/\\"/g')[0m
+2026-12-02T20:54:13.0699214Z [36;1m  # Add the line with proper C string formatting[0m
+2026-12-02T20:54:13.0699504Z [36;1m  echo '"'"$escaped_line"'\n"' >> /tmp/new_asciiart.h[0m
+2026-12-02T20:54:13.0699762Z [36;1mdone < /tmp/ascii_input.txt[0m
+2026-12-02T20:54:13.0699971Z [36;1m[0m
+2026-12-02T20:54:13.0700146Z [36;1m# Add the closing part with VERSION[0m
+2026-12-02T20:54:13.0700701Z [36;1mecho '"             Free60.org XeLL - Xenon Linux Loader " VERSION "\n";' >> /tmp/new_asciiart.h[0m
+2026-12-02T20:54:13.0701066Z [36;1m[0m
+2026-12-02T20:54:13.0701230Z [36;1m# Add the asciitail part[0m
+2026-12-02T20:54:13.0701495Z [36;1mecho 'static char* asciitail =' >> /tmp/new_asciiart.h[0m
+2026-12-02T20:54:13.0701907Z [36;1mecho '"    Special Corona & Winchester Compatible XeLL version\n\n";' >> /tmp/new_asciiart.h[0m
+2026-12-02T20:54:13.0702270Z [36;1m[0m
+2026-12-02T20:54:13.0702601Z [36;1m# Ensure CP437 encoding[0m
+2026-12-02T20:54:13.0703020Z [36;1miconv -f UTF-8 -t CP437 /tmp/new_asciiart.h > /tmp/new_asciiart_cp437.h || cp /tmp/new_asciiart.h /tmp/new_asciiart_cp437.h[0m
+2026-12-02T20:54:13.0703426Z [36;1m[0m
+2026-12-02T20:54:13.0703593Z [36;1m# Replace the original file[0m
+2026-12-02T20:54:13.0703859Z [36;1mcp /tmp/new_asciiart_cp437.h source/lv2/asciiart.h[0m
+2026-12-02T20:54:13.0705696Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T20:54:13.0705955Z env:
+2026-12-02T20:54:13.0706125Z   DEVKITXENON: /usr/local/xenon
+2026-12-02T20:54:13.0706331Z ##[endgroup]
+2026-12-02T20:54:13.1508886Z ##[group]Run make dist
+2026-12-02T20:54:13.1509113Z [36;1mmake dist[0m
+2026-12-02T20:54:13.1509410Z shell: sh -e {0}
+2026-12-02T20:54:13.1509578Z env:
+2026-12-02T20:54:13.1509742Z   DEVKITXENON: /usr/local/xenon
+2026-12-02T20:54:13.1509942Z ##[endgroup]
+2026-12-02T20:54:13.1987710Z Cleaning...
+2026-12-02T20:54:13.2003221Z clean ...
+2026-12-02T20:54:13.2023736Z Building xell-1f ...
+2026-12-02T20:54:13.2042819Z [startup.S]
+2026-12-02T20:54:13.2134745Z [main.c]
+2026-12-02T20:54:13.2743000Z [cache.S]
+2026-12-02T20:54:13.2816206Z source/lv1/cache.S: Assembler messages:
+2026-12-02T20:54:13.2816711Z source/lv1/cache.S:14: Warning: invalid register expression
+2026-12-02T20:54:13.2817227Z source/lv1/cache.S:31: Warning: invalid register expression
+2026-12-02T20:54:13.2817790Z source/lv1/cache.S:48: Warning: invalid register expression
+2026-12-02T20:54:13.2818094Z source/lv1/cache.S:49: Warning: invalid register expression
+2026-12-02T20:54:13.2838762Z [ctype.c]
+2026-12-02T20:54:13.2925870Z [string.c]
+2026-12-02T20:54:13.3485154Z [time.c]
+2026-12-02T20:54:13.3716301Z [vsprintf.c]
+2026-12-02T20:54:13.4504506Z [puff.c]
+2026-12-02T20:54:13.5353821Z /usr/local/xenon/lib/gcc/xenon/13.3.0/../../../../xenon/bin/ld: warning: xell-1f.elf has a LOAD segment with RWX permissions
+2026-12-02T20:54:13.5426769Z [file.c]
+2026-12-02T20:54:13.5974125Z [log.c]
+2026-12-02T20:54:13.6363031Z Creating version.h
+2026-12-02T20:54:13.6434336Z [main.c]
+2026-12-02T20:54:13.6936623Z [mount.c]
+2026-12-02T20:54:13.7093763Z /__w/xell-builder/xell-builder/source/lv2/mount.c: In function 'AddPartition':
+2026-12-02T20:54:13.7094680Z /__w/xell-builder/xell-builder/source/lv2/mount.c:203:15: warning: unused variable 'name' [-Wunused-variable]
+2026-12-02T20:54:13.7095321Z   203 |         char *name;
+2026-12-02T20:54:13.7095613Z       |               ^~~~
+2026-12-02T20:54:13.7212300Z /__w/xell-builder/xell-builder/source/lv2/mount.c:202:27: warning: '%i' directive writing between 1 and 11 bytes into a region of size 10 [-Wformat-overflow=]
+2026-12-02T20:54:13.7212904Z   202 |         sprintf(mount, "%s%i", prefix[device], *devnum);
+2026-12-02T20:54:13.7213175Z       |                           ^~
+2026-12-02T20:54:13.7213567Z /__w/xell-builder/xell-builder/source/lv2/mount.c:202:24: note: directive argument in the range [-2147483648, 9]
+2026-12-02T20:54:13.7214013Z   202 |         sprintf(mount, "%s%i", prefix[device], *devnum);
+2026-12-02T20:54:13.7214279Z       |                        ^~~~~~
+2026-12-02T20:54:13.7214717Z /__w/xell-builder/xell-builder/source/lv2/mount.c:202:9: note: 'sprintf' output 2 or more bytes (assuming 12) into a destination of size 10
+2026-12-02T20:54:13.7215197Z   202 |         sprintf(mount, "%s%i", prefix[device], *devnum);
+2026-12-02T20:54:13.7215472Z       |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-02T20:54:13.7671736Z [tftp.c]
+2026-12-02T20:54:13.8490366Z [httpd.c]
+2026-12-02T20:54:13.9788044Z [httpd_flash.c]
+2026-12-02T20:54:14.0212177Z [httpd_fuse.c]
+2026-12-02T20:54:14.0667961Z [httpd_index.c]
+2026-12-02T20:54:14.1150686Z [httpd_keyvault.c]
+2026-12-02T20:54:14.1631623Z [kbootconf.c]
+2026-12-02T20:54:14.2747877Z [puff.c]
+2026-12-02T20:54:14.3622519Z [device_tree_include.S]
+2026-12-02T20:54:14.3709872Z linking ... stage2.elf
+2026-12-02T20:54:14.4017733Z /usr/local/xenon/lib/gcc/xenon/13.3.0/../../../../xenon/bin/ld: warning: /usr/local/xenon/lib/gcc/xenon/13.3.0/../../../../xenon/lib/../lib/crtn.o: missing .note.GNU-stack section implies executable stack
+2026-12-02T20:54:14.4019087Z /usr/local/xenon/lib/gcc/xenon/13.3.0/../../../../xenon/bin/ld: NOTE: This behaviour is deprecated and will be removed in a future version of the linker
+2026-12-02T20:54:14.4195548Z converting and stripping ... stage2.elf32
+2026-12-02T20:54:14.4780011Z 11+1 records in
+2026-12-02T20:54:14.4780321Z 11+1 records out
+2026-12-02T20:54:14.4780717Z 180428 bytes (180 kB, 176 KiB) copied, 0.000120418 s, 1.5 GB/s
+2026-12-02T20:54:14.4787996Z Building xell-2f ...
+2026-12-02T20:54:14.4806475Z [startup.S]
+2026-12-02T20:54:14.4958627Z [main.c]
+2026-12-02T20:54:14.5566991Z [cache.S]
+2026-12-02T20:54:14.5640692Z source/lv1/cache.S: Assembler messages:
+2026-12-02T20:54:14.5641218Z source/lv1/cache.S:14: Warning: invalid register expression
+2026-12-02T20:54:14.5641702Z source/lv1/cache.S:31: Warning: invalid register expression
+2026-12-02T20:54:14.5642002Z source/lv1/cache.S:48: Warning: invalid register expression
+2026-12-02T20:54:14.5642348Z source/lv1/cache.S:49: Warning: invalid register expression
+2026-12-02T20:54:14.5652400Z [ctype.c]
+2026-12-02T20:54:14.5765356Z [string.c]
+2026-12-02T20:54:14.6308324Z [time.c]
+2026-12-02T20:54:14.6539828Z [vsprintf.c]
+2026-12-02T20:54:14.7323745Z [puff.c]
+2026-12-02T20:54:14.8143550Z /usr/local/xenon/lib/gcc/xenon/13.3.0/../../../../xenon/bin/ld: warning: xell-2f.elf has a LOAD segment with RWX permissions
+2026-12-02T20:54:14.8220158Z converting and stripping ... stage2.elf32
+2026-12-02T20:54:14.8798984Z 11+1 records in
+2026-12-02T20:54:14.8799218Z 11+1 records out
+2026-12-02T20:54:14.8799526Z 180428 bytes (180 kB, 176 KiB) copied, 0.000119036 s, 1.5 GB/s
+2026-12-02T20:54:14.8806632Z Building xell-gggggg ...
+2026-12-02T20:54:14.8826523Z [startup.S]
+2026-12-02T20:54:14.8916260Z [main.c]
+2026-12-02T20:54:14.9453487Z [cache.S]
+2026-12-02T20:54:14.9526625Z source/lv1/cache.S: Assembler messages:
+2026-12-02T20:54:14.9527136Z source/lv1/cache.S:14: Warning: invalid register expression
+2026-12-02T20:54:14.9527805Z source/lv1/cache.S:31: Warning: invalid register expression
+2026-12-02T20:54:14.9528112Z source/lv1/cache.S:48: Warning: invalid register expression
+2026-12-02T20:54:14.9528411Z source/lv1/cache.S:49: Warning: invalid register expression
+2026-12-02T20:54:14.9538514Z [ctype.c]
+2026-12-02T20:54:14.9633633Z [string.c]
+2026-12-02T20:54:15.0398085Z [time.c]
+2026-12-02T20:54:15.1045465Z [vsprintf.c]
+2026-12-02T20:54:15.1854215Z [puff.c]
+2026-12-02T20:54:15.2686444Z /usr/local/xenon/lib/gcc/xenon/13.3.0/../../../../xenon/bin/ld: warning: xell-gggggg.elf has a LOAD segment with RWX permissions
+2026-12-02T20:54:15.2761690Z converting and stripping ... stage2.elf32
+2026-12-02T20:54:15.3349072Z 11+1 records in
+2026-12-02T20:54:15.3349385Z 11+1 records out
+2026-12-02T20:54:15.3349758Z 180428 bytes (180 kB, 176 KiB) copied, 0.000117394 s, 1.5 GB/s
+2026-12-02T20:54:15.3358567Z Building xell-gggggg_cygnos_demon ...
+2026-12-02T20:54:15.3377522Z [startup.S]
+2026-12-02T20:54:15.3465765Z [main.c]
+2026-12-02T20:54:15.4015876Z [cache.S]
+2026-12-02T20:54:15.4104930Z source/lv1/cache.S: Assembler messages:
+2026-12-02T20:54:15.4106353Z source/lv1/cache.S:14: Warning: invalid register expression
+2026-12-02T20:54:15.4107020Z source/lv1/cache.S:31: Warning: invalid register expression
+2026-12-02T20:54:15.4108282Z source/lv1/cache.S:48: Warning: invalid register expression
+2026-12-02T20:54:15.4109453Z source/lv1/cache.S:49: Warning: invalid register expression
+2026-12-02T20:54:15.4134846Z [ctype.c]
+2026-12-02T20:54:15.4276431Z [string.c]
+2026-12-02T20:54:15.4962788Z [time.c]
+2026-12-02T20:54:15.5207932Z [vsprintf.c]
+2026-12-02T20:54:15.6003176Z [puff.c]
+2026-12-02T20:54:15.6845086Z /usr/local/xenon/lib/gcc/xenon/13.3.0/../../../../xenon/bin/ld: warning: xell-gggggg_cygnos_demon.elf has a LOAD segment with RWX permissions
+2026-12-02T20:54:15.6920862Z converting and stripping ... stage2.elf32
+2026-12-02T20:54:15.7498626Z 11+1 records in
+2026-12-02T20:54:15.7498877Z 11+1 records out
+2026-12-02T20:54:15.7499377Z 180428 bytes (180 kB, 176 KiB) copied, 0.000117994 s, 1.5 GB/s
+2026-12-02T20:54:15.7505817Z Building xell-1f_cygnos_demon ...
+2026-12-02T20:54:15.7525204Z [startup.S]
+2026-12-02T20:54:15.7613435Z [main.c]
+2026-12-02T20:54:15.8217054Z [cache.S]
+2026-12-02T20:54:15.8290732Z source/lv1/cache.S: Assembler messages:
+2026-12-02T20:54:15.8291249Z source/lv1/cache.S:14: Warning: invalid register expression
+2026-12-02T20:54:15.8291778Z source/lv1/cache.S:31: Warning: invalid register expression
+2026-12-02T20:54:15.8292094Z source/lv1/cache.S:48: Warning: invalid register expression
+2026-12-02T20:54:15.8292616Z source/lv1/cache.S:49: Warning: invalid register expression
+2026-12-02T20:54:15.8305220Z [ctype.c]
+2026-12-02T20:54:15.8401354Z [string.c]
+2026-12-02T20:54:15.8973382Z [time.c]
+2026-12-02T20:54:15.9199190Z [vsprintf.c]
+2026-12-02T20:54:15.9988586Z [puff.c]
+2026-12-02T20:54:16.0818857Z /usr/local/xenon/lib/gcc/xenon/13.3.0/../../../../xenon/bin/ld: warning: xell-1f_cygnos_demon.elf has a LOAD segment with RWX permissions
+2026-12-02T20:54:16.0895506Z converting and stripping ... stage2.elf32
+2026-12-02T20:54:16.1473050Z 11+1 records in
+2026-12-02T20:54:16.1473275Z 11+1 records out
+2026-12-02T20:54:16.1473550Z 180428 bytes (180 kB, 176 KiB) copied, 0.00011493 s, 1.6 GB/s
+2026-12-02T20:54:16.1480621Z Building xell-2f_cygnos_demon ...
+2026-12-02T20:54:16.1500195Z [startup.S]
+2026-12-02T20:54:16.1589021Z [main.c]
+2026-12-02T20:54:16.2299896Z [cache.S]
+2026-12-02T20:54:16.2372408Z source/lv1/cache.S: Assembler messages:
+2026-12-02T20:54:16.2372906Z source/lv1/cache.S:14: Warning: invalid register expression
+2026-12-02T20:54:16.2373381Z source/lv1/cache.S:31: Warning: invalid register expression
+2026-12-02T20:54:16.2373858Z source/lv1/cache.S:48: Warning: invalid register expression
+2026-12-02T20:54:16.2374322Z source/lv1/cache.S:49: Warning: invalid register expression
+2026-12-02T20:54:16.2384418Z [ctype.c]
+2026-12-02T20:54:16.2478909Z [string.c]
+2026-12-02T20:54:16.3037732Z [time.c]
+2026-12-02T20:54:16.3270055Z [vsprintf.c]
+2026-12-02T20:54:16.4055327Z [puff.c]
+2026-12-02T20:54:16.4883199Z /usr/local/xenon/lib/gcc/xenon/13.3.0/../../../../xenon/bin/ld: warning: xell-2f_cygnos_demon.elf has a LOAD segment with RWX permissions
+2026-12-02T20:54:16.4958709Z converting and stripping ... stage2.elf32
+2026-12-02T20:54:16.5536660Z 11+1 records in
+2026-12-02T20:54:16.5536917Z 11+1 records out
+2026-12-02T20:54:16.5537216Z 180428 bytes (180 kB, 176 KiB) copied, 0.000114659 s, 1.6 GB/s
+2026-12-02T20:54:16.5701919Z AUTHORS
+2026-12-02T20:54:16.5702117Z CHANGELOG
+2026-12-02T20:54:16.5702271Z README
+2026-12-02T20:54:16.5702422Z _DEBUG/
+2026-12-02T20:54:16.5702620Z _DEBUG/stage2.elf
+2026-12-02T20:54:16.6871446Z stage2.elf32
+2026-12-02T20:54:16.7077902Z xell-1f.bin
+2026-12-02T20:54:16.7170163Z xell-1f_cygnos_demon.bin
+2026-12-02T20:54:16.7212028Z xell-2f.bin
+2026-12-02T20:54:16.7261052Z xell-2f_cygnos_demon.bin
+2026-12-02T20:54:16.7319532Z xell-gggggg.bin
+2026-12-02T20:54:16.7361000Z xell-gggggg_cygnos_demon.bin
+2026-12-02T20:54:16.7460405Z make[1]: Entering directory '/__w/xell-builder/xell-builder'
+2026-12-02T20:54:16.7464619Z Cleaning...
+2026-12-02T20:54:16.7481174Z clean ...
+2026-12-02T20:54:16.7507755Z make[1]: Leaving directory '/__w/xell-builder/xell-builder'
+2026-12-02T20:54:16.7596665Z ##[group]Run actions/upload-artifact@v7
+2026-12-02T20:54:16.7596903Z with:
+2026-12-02T20:54:16.7597080Z   path: XeLL_Reloaded-2stages-*.tar.gz
+2026-12-02T20:54:16.7597462Z   compression-level: 0
+2026-12-02T20:54:16.7597678Z   name: artifact
+2026-12-02T20:54:16.7597854Z   if-no-files-found: warn
+2026-12-02T20:54:16.7598046Z   overwrite: false
+2026-12-02T20:54:16.7598231Z   include-hidden-files: false
+2026-12-02T20:54:16.7598424Z   archive: true
+2026-12-02T20:54:16.7598583Z env:
+2026-12-02T20:54:16.7598752Z   DEVKITXENON: /usr/local/xenon
+2026-12-02T20:54:16.7598954Z ##[endgroup]
+2026-12-02T20:54:16.7602507Z ##[command]/usr/bin/docker exec  6c0a1f6f259e749211e0a5f01ecd7f55e6132844e21b04b45098937019a30453 sh -c "cat /etc/*release | grep ^ID"
+2026-12-02T20:54:16.9708772Z With the provided path, there will be 1 file uploaded
+2026-12-02T20:54:16.9747682Z Artifact name is valid!
+2026-12-02T20:54:16.9764116Z Root directory input is valid!
+2026-12-02T20:54:17.5378695Z Uploading artifact: artifact.zip
+2026-12-02T20:54:17.5410207Z Beginning upload of artifact content to blob storage
+2026-12-02T20:54:18.3441433Z Uploaded bytes 2117774
+2026-12-02T20:54:18.4185477Z Finished uploading artifact content to blob storage!
+2026-12-02T20:54:18.4186216Z SHA256 digest of uploaded artifact is 59d81376abcecab23826ca527a236179b92a657c4c6c61aeb886412284c06e16
+2026-12-02T20:54:18.4186870Z Finalizing artifact upload
+2026-12-02T20:54:19.0032933Z Artifact artifact successfully finalized. Artifact ID 15652148239
+2026-12-02T20:54:19.0049513Z Artifact artifact has been successfully uploaded! Final size is 2117774 bytes. Artifact ID is 15652148239
+2026-12-02T20:54:19.0050311Z Artifact download URL: https://github.com/xell-worker/xell-builder/actions/runs/46968340536/artifacts/15652148239
+2026-12-02T20:54:19.0239841Z Post job cleanup.
+2026-12-02T20:54:19.0246442Z ##[command]/usr/bin/docker exec  6c0a1f6f259e749211e0a5f01ecd7f55e6132844e21b04b45098937019a30453 sh -c "cat /etc/*release | grep ^ID"
+2026-12-02T20:54:19.1856585Z [command]/usr/bin/git version
+2026-12-02T20:54:19.1895160Z git version 2.43.0
+2026-12-02T20:54:19.1962976Z Copying '/github/home/.gitconfig' to '/__w/_temp/cc3346ee-b2af-4916-879b-bc1ecd3defb8/.gitconfig'
+2026-12-02T20:54:19.1973961Z Temporarily overriding HOME='/__w/_temp/cc3346ee-b2af-4916-879b-bc1ecd3defb8' before making global git config changes
+2026-12-02T20:54:19.1978002Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T20:54:19.1979892Z [command]/usr/bin/git config --global --add safe.directory /__w/xell-builder/xell-builder
+2026-12-02T20:54:19.2014916Z Removing SSH command configuration
+2026-12-02T20:54:19.2020966Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T20:54:19.2061648Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T20:54:19.2343111Z Removing HTTP extra header
+2026-12-02T20:54:19.2358907Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T20:54:19.2419135Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T20:54:19.2650585Z Removing includeIf entries pointing to credentials config files
+2026-12-02T20:54:19.2655791Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T20:54:19.2683373Z includeif.gitdir:/__w/xell-builder/xell-builder/.git.path
+2026-12-02T20:54:19.2683971Z includeif.gitdir:/__w/xell-builder/xell-builder/.git/worktrees/*.path
+2026-12-02T20:54:19.2684561Z includeif.gitdir:/github/workspace/.git.path
+2026-12-02T20:54:19.2685029Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-02T20:54:19.2692327Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/__w/xell-builder/xell-builder/.git.path
+2026-12-02T20:54:19.2720558Z /__w/_temp/git-credentials-afcfc9a9-abf7-4047-b976-796a1f512ec7.config
+2026-12-02T20:54:19.2730321Z [command]/usr/bin/git config --local --unset includeif.gitdir:/__w/xell-builder/xell-builder/.git.path /__w/_temp/git-credentials-afcfc9a9-abf7-4047-b976-796a1f512ec7.config
+2026-12-02T20:54:19.2778072Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/__w/xell-builder/xell-builder/.git/worktrees/*.path
+2026-12-02T20:54:19.2806083Z /__w/_temp/git-credentials-afcfc9a9-abf7-4047-b976-796a1f512ec7.config
+2026-12-02T20:54:19.2816325Z [command]/usr/bin/git config --local --unset includeif.gitdir:/__w/xell-builder/xell-builder/.git/worktrees/*.path /__w/_temp/git-credentials-afcfc9a9-abf7-4047-b976-796a1f512ec7.config
+2026-12-02T20:54:19.2853095Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-02T20:54:19.2879572Z /github/runner_temp/git-credentials-afcfc9a9-abf7-4047-b976-796a1f512ec7.config
+2026-12-02T20:54:19.2886527Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-afcfc9a9-abf7-4047-b976-796a1f512ec7.config
+2026-12-02T20:54:19.2923679Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-02T20:54:19.2949576Z /github/runner_temp/git-credentials-afcfc9a9-abf7-4047-b976-796a1f512ec7.config
+2026-12-02T20:54:19.2957130Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-afcfc9a9-abf7-4047-b976-796a1f512ec7.config
+2026-12-02T20:54:19.2995667Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T20:54:19.3198373Z Removing credentials config '/__w/_temp/git-credentials-afcfc9a9-abf7-4047-b976-796a1f512ec7.config'
+2026-12-02T20:54:19.3344842Z Stop and remove container: 4c9436eedfa9465eaa1caf720292a53d_ghcriobarrenechealibxenonlatest_71b864
+2026-12-02T20:54:19.3349237Z ##[command]/usr/bin/docker rm --force 6c0a1f6f259e749211e0a5f01ecd7f55e6132844e21b04b45098937019a30453
+2026-12-02T20:54:19.4602703Z 6c0a1f6f259e749211e0a5f01ecd7f55e6132844e21b04b45098937019a30453
+2026-12-02T20:54:19.4641166Z Remove container network: github_network_b3be7b914ebe49cab270931f7d0403c2
+2026-12-02T20:54:19.4644431Z ##[command]/usr/bin/docker network rm github_network_b3be7b914ebe49cab270931f7d0403c2
+2026-12-02T20:54:19.5218358Z github_network_b3be7b914ebe49cab270931f7d0403c2
+2026-12-02T20:54:19.5285856Z Cleaning up orphan processes
